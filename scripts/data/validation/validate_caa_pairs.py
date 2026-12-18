@@ -8,7 +8,7 @@ import time
 def get_parser():
     parser = argparse.ArgumentParser()
     root_dir = Path(__file__).parent / ".." / ".." / ".."
-    implicit_dataset = str(root_dir / "data" / "raw" / "temporal_scope_implicit.json")
+    implicit_dataset = str(root_dir / "data" / "raw" / "temporal_scope" / "temporal_scope_implicit.json")
     parser.add_argument("--dataset", type=str, default=implicit_dataset)
     parser.add_argument("--agent", choices=['council', 'claude'], default='council')
     return parser
@@ -30,7 +30,7 @@ def validate_dataset(dataset_path, agent):
         # ask_agent = ask_claude_sonnet.ask_claude_sonnet
         # ask_agent = ask_claude_sonnet.get_info
     else:
-        raise("Shouldn't reach that point")
+        raise ValueError(f"Unknown agent: {agent}")
 
     no_explicit_temporal_words_rule = \
         caa_constants.no_explicit_temporal_words_rule \
