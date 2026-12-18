@@ -2,14 +2,13 @@
 
 ## Structure
 
-- `raw/` - LLM-generated and original prompt pairs
-- `validated/` - Human-validated subset
-- `processed/` - Train/val/test splits ready for training
+- `raw/` - LLM-generated and original prompt pairs (the temporal scope sets are in `raw/temporal_scope/`)
+- `processed/` - Experiment-ready datasets
 - `adversarial/` - Paraphrased and edge case examples
 
 ## Schema
 
-Each JSONL file contains pairs in CAA format:
+Each JSON file has a `metadata` object and a `pairs` list. Each pair is in CAA format:
 
 ```json
 {

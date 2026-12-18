@@ -111,9 +111,19 @@ encouraged** — that's how the project stays open.
 
 ## 6. Adding data
 
-1. Add pairs to `data/raw/`.
-2. Validate with `python scripts/data/validate_batch.py`.
-3. Create splits with `python scripts/data/create_splits.py`.
+1. Add your pairs as a JSON file under `data/raw/` (for example `data/raw/temporal_scope/`).
+   The expected format is described in [`data/README.md`](../data/README.md).
+2. Optionally, check pair quality with the LLM-council validator:
+
+   ```bash
+   git submodule update --init scripts/data/validation/llm_council
+   python scripts/data/validation/validate_caa_pairs.py --dataset data/raw/temporal_scope/your_file.json
+   ```
+
+   This calls model APIs, so it needs keys in your `.env`. Results are written to
+   `scripts/data/validation/results/`.
+3. Open a PR and say how the pairs were made (by hand, LLM-generated, adapted from a source).
+   If you don't have API keys, that's fine: say so and a maintainer can run the validator.
 
 ---
 

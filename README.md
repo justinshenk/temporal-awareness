@@ -36,7 +36,7 @@ t_internal = inf{t : D(t) ≤ α}     # Internal horizon
 - Does `t_internal ≈ t_h` (stated horizon)?
 - Can we detect divergence between stated and internal preference?
 
-See [docs/research_plan.md](docs/research_plan.md) for full framework.
+See [docs/RESEARCH_PROGRAM.md](docs/RESEARCH_PROGRAM.md) for the full framework.
 
 ## Setup
 
@@ -57,16 +57,15 @@ pip install -e ".[eap_ig]"
 temporal-awareness/
 ├── data/
 │   ├── raw/                 # Intertemporal preference datasets
-│   ├── validated/           # Human-validated
-│   └── processed/           # Train/val/test splits
+│   └── processed/           # Experiment-ready datasets
 ├── scripts/
 │   ├── probes/              # Probe training & validation
 │   └── analysis/            # Figures, metrics
 ├── results/checkpoints/     # Trained probes & steering vectors
-├── docs/
-│   ├── research_plan.md     # Full framework & roadmap
-│   └── RELATED_WORK.md      # Literature review
-└── paper/                   # Manuscript
+└── docs/
+    ├── RESEARCH_PROGRAM.md  # Full framework & roadmap
+    ├── CONTRIBUTING.md      # How to make your first contribution
+    └── RELATED_WORK.md      # Literature review
 ```
 
 ## Quick Start
