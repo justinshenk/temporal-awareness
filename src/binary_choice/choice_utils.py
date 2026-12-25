@@ -98,7 +98,8 @@ def parse_choice_from_generated_response(
         re.escape(label) for label in sorted(all_variants, key=len, reverse=True)
     )
 
-    pattern = rf"{re.escape(prefix_lower)}\s*({labels_pattern})"
+    # A bare label must not match the start of a word or longer number.
+    pattern = rf"{re.escape(prefix_lower)}\s*({labels_pattern})(?!\w)"
     match = re.search(pattern, response_lower)
 
     if match:
