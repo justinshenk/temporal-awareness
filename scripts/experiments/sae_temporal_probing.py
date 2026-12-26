@@ -434,7 +434,7 @@ def run_multi_layer_experiment(model_name, sae_release, prompts, labels, layers,
     print(f"  Vocab size: {model.cfg.d_vocab}")
 
     # Load additional tests
-    test_dataset_path = Path(__file__).parent.parent.parent / "data" / "raw" / "temporal_scope_clean.json"
+    test_dataset_path = Path(__file__).parent.parent.parent / "data" / "raw" / "temporal_scope" / "temporal_scope_clean.json"
     test_prompts, test_labels, _ = load_temporal_test_dataset(
         test_dataset_path,
         seed=42

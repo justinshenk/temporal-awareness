@@ -31,6 +31,11 @@ from typing import Dict, List
 import warnings
 warnings.filterwarnings('ignore')
 
+DATASET_PATH = (
+    Path(__file__).resolve().parents[2]
+    / 'data' / 'raw' / 'temporal_scope' / 'temporal_scope_caa.json'
+)
+
 
 @dataclass
 class PatchingResult:
@@ -96,7 +101,7 @@ def load_model_and_probe():
 
 def train_quick_probe(model, tokenizer, layer=8):
     """Train a quick probe if none exists."""
-    with open('data/raw/temporal_scope_caa.json') as f:
+    with open(DATASET_PATH) as f:
         data = json.load(f)
     pairs = data['pairs']
 
@@ -119,7 +124,7 @@ def train_quick_probe(model, tokenizer, layer=8):
 
 def load_dataset():
     """Load temporal scope dataset."""
-    with open('data/raw/temporal_scope_caa.json') as f:
+    with open(DATASET_PATH) as f:
         data = json.load(f)
     return data['pairs']
 
